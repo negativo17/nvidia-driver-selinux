@@ -11,6 +11,7 @@ BuildArch:      noarch
 
 Source0:        nvidia-driver.te
 Source1:        LICENSE
+Source2:        nvidia-driver.fc
 
 BuildRequires:  selinux-policy-devel
 
@@ -26,7 +27,7 @@ Requires(post): selinux-policy-%{selinuxtype}
 NVIDIA driver SELinux policy module.
 
 %prep
-cp %{SOURCE0} %{SOURCE1} .
+cp %{SOURCE0} %{SOURCE1} %{SOURCE2} .
 
 %build
 make -f %{_datadir}/selinux/devel/Makefile %{modulename}.pp
